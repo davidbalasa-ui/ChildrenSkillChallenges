@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --parchment: #f3ebe0;
+  --parchment-deep: #e8dcc8;
+  --ink: #1a2744;
+  --ink-soft: #3a4a6b;
+  --forest: #2f6b4f;
+  --forest-soft: #3f8a66;
+  --gold: #c9a227;
+  --gold-soft: #e0c35a;
+  --card: #fffaf2;
+  --card-border: #d9cbb4;
+  --attention: #9a4a2a;
+  --neutral: #5a6578;
+  --shadow: 0 8px 24px rgba(26, 39, 68, 0.08);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@theme inline {
+  --color-parchment: var(--parchment);
+  --color-parchment-deep: var(--parchment-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-forest: var(--forest);
+  --color-forest-soft: var(--forest-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-attention: var(--attention);
+  --color-neutral: var(--neutral);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  height: 100dvh;
+}
+
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at top, rgba(232, 220, 200, 0.9), transparent 55%),
+    linear-gradient(180deg, #f7f0e6 0%, var(--parchment) 40%, #ebe1d2 100%);
+  background-attachment: fixed;
+  overscroll-behavior-y: none;
+  touch-action: manipulation;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+.sheet-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes celebrate-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease-out both;
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progress-fill 0.6s ease-out both;
+}
+
+.animate-celebrate {
+  animation: celebrate-pulse 1.4s ease-in-out infinite;
+}
+
+.animate-toast {
+  animation: toast-in 0.25s ease-out both;
+}
